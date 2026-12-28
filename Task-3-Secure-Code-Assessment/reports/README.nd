@@ -1,0 +1,116 @@
+Task 3: Secure Code Assessment
+
+Project Overview
+
+This project demonstrates a practical secure code assessment by identifying security vulnerabilities in an intentionally vulnerable Python application and implementing security improvements in a secure version.
+
+The project uses Bandit for static application security testing and Python libraries to demonstrate secure coding practices.
+
+Objectives
+
+* Identify common security vulnerabilities in Python code.
+* Perform static code analysis.
+* Understand the risks associated with insecure coding practices.
+* Implement appropriate security improvements.
+* Compare vulnerable and secure application implementations.
+
+Technologies and Tools
+
+* Python
+* Bandit
+* SQLite
+* Argon2
+* Visual Studio Code
+* PowerShell
+
+Project Structure
+
+Task-3-Secure-Code-Assessment/
+│
+├── vulnerable_app/
+│   └── app.py
+│
+├── secure_app/
+│   └── app.py
+│
+├── reports/
+│   ├── bandit_report.txt
+│   ├── secure_bandit_report.txt
+│   └── vulnerability_assessment.md
+│
+├── screenshots/
+│
+├── tools/
+│
+├── requirements.txt
+└── README.md
+
+Vulnerabilities Identified
+
+The original application contained the following security weaknesses:
+
+1. Hardcoded credentials.
+2. Weak MD5 password hashing.
+3. Potential SQL injection through dynamically constructed SQL queries.
+4. Unsafe use of Python’s eval() function.
+
+Security Improvements
+
+The secure application implements the following improvements:
+
+* Removed hardcoded administrator credentials.
+* Replaced MD5 with Argon2 password hashing.
+* Used parameterized SQL queries to reduce SQL injection risks.
+* Removed the unsafe eval() function.
+* Implemented user registration and authentication.
+* Added handling for duplicate usernames and incorrect login credentials.
+
+Security Testing
+
+Bandit was used to scan the vulnerable and secure applications.
+
+The initial scan identified security weaknesses in the vulnerable application.
+
+A second scan was performed against the secure application to assess the improvements.
+
+The reported secure scan showed zero high, medium and low severity issues.
+
+Functional Testing
+
+The secure application was tested for:
+
+* User registration.
+* Successful authentication using correct credentials.
+* Rejection of incorrect login credentials.
+
+Installation
+
+Install the required dependencies:
+
+python -m pip install -r requirements.txt
+
+Running the Application
+
+Run the secure application:
+
+python secure_app/app.py
+
+Select option 1 to register a user or option 2 to log in.
+
+Running the Security Scan
+
+Run Bandit against the vulnerable application:
+
+python -m bandit -r vulnerable_app -f txt -o reports/bandit_report.txt
+
+Run Bandit against the secure application:
+
+python -m bandit -r secure_app -f txt -o reports/secure_bandit_report.txt
+
+Conclusion
+
+This project demonstrates how insecure coding practices can introduce application security risks and how secure coding techniques can reduce those risks.
+
+It highlights the importance of static code analysis, secure password storage, parameterized database queries and removing unsafe functions during software development.
+
+The project was developed as part of the CodSoft Cyber Security Internship.

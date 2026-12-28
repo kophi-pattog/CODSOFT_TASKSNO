@@ -1,0 +1,64 @@
+Run started:2026-12-28 13:11:29.482490+00:00
+Files in scope (1):
+	.\vulnerable_app\app.py (score: {SEVERITY: 23, CONFIDENCE: 28})
+Files excluded (0):
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'Admin12345'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: .\vulnerable_app\app.py:7:17
+6	ADMIN_USERNAME = "admin"
+7	ADMIN_PASSWORD = "Admin12345"
+8	
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: .\vulnerable_app\app.py:10:11
+9	def hash_password(password):
+10	    return hashlib.md5(password.encode()).hexdigest()
+11	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\vulnerable_app\app.py:17:14
+16	
+17	    query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
+18	
+
+--------------------------------------------------
+>> Issue: [B307:blacklist] Use of possibly insecure function - consider using safer ast.literal_eval.
+   Severity: Medium   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b307-eval
+   Location: .\vulnerable_app\app.py:28:11
+27	def calculate(expression):
+28	    return eval(expression)
+29	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 23
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 2
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 1
+		High: 2
+Files skipped (0):
