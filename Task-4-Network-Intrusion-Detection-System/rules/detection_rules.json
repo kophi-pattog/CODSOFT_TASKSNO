@@ -1,0 +1,20 @@
+{
+    "syn_scan_detection": {
+        "enabled": true,
+        "description": "Detects possible TCP SYN scanning activity.",
+        "threshold": 10,
+        "time_window_seconds": 10,
+        "severity": "HIGH"
+    },
+    "port_scan_detection": {
+        "enabled": true,
+        "description": "Detects connections targeting multiple destination ports.",
+        "unique_port_threshold": 10,
+        "time_window_seconds": 15,
+        "severity": "HIGH"
+    },
+    "monitoring": {
+        "log_alerts": true,
+        "display_alerts": true
+    }
+}
