@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+storage/secret.key
+storage/users.db
+storage/decrypted_files/
+
+logs/*.log
+
+.env

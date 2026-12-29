@@ -1,0 +1,5 @@
+Confidential information protected by SecureShare encryption.
+
+This document is created to test secure file encryption, decryption, and file integrity verification.
+
+Only authorized users should access this document.
